@@ -23,8 +23,8 @@ Finished masters (local generation, not regenerated for this documentation pass)
 - Gemini TTS narration (default voice: Despina) with free-tier pacing and 429 handling
 - Cloudflare Workers AI FLUX.2 klein keyframes with optional inspiration images under `references/`
 - Motion via imported MP4 clips (`imports/wan/`) or ffmpeg Ken Burns fallback
-- Procedural score fallback when no `imports/score.wav` is present
-- Dual-aspect assembly with English subtitles, sidechain ducking, loudnorm, and an AI end card
+- Score import or deterministic procedural fallback when `imports/score.wav` is absent
+- Dual-aspect assembly with English subtitles, sidechain ducking (optional fixed mix), loudnorm, and an AI end card
 - Fixture demo path that never overwrites production assets
 
 ## Technology stack
@@ -36,11 +36,11 @@ Finished masters (local generation, not regenerated for this documentation pass)
 | Narration | Google Gemini TTS (`gemini-3.8-flash-tts`, voice `Despina`) |
 | Keyframes | Cloudflare Workers AI `@cf/black-forest-labs/flux-2-klein-4b` |
 | Motion | Imported MP4s (`wan-import`) or `ffmpeg-ken-burns` |
-| Music | `imports/score.wav` if present; otherwise `procedural-original-score` |
+| Music | `imports/score.wav` → `score-import`; otherwise `procedural-original-score` |
 | Assembly | FFmpeg (`drawtext`, `subtitles`/`libass`, `sidechaincompress`, `loudnorm`, `zoompan`) |
 | Config | `.env` via `python-dotenv` (never committed) |
 
-Honest attribution for the completed films in this repo: motion was assembled from files under `imports/wan/` and logged as `wan-import` (not claimed as Wan 2.2 output). Music is `procedural-original-score` (not ACE-Step).
+Honest attribution for the completed films in this repo: motion was assembled from files under `imports/wan/` and logged as `wan-import` (not claimed as Wan 2.2 output). Music is `procedural-original-score` (not ACE-Step). Inspiration stills under `references/` are not shipped in the public tree; shipped keyframes are sufficient for `make assemble`.
 
 ## Pipeline architecture
 
@@ -148,7 +148,7 @@ Selective regeneration examples:
 
 ## Caching and failure recovery
 
-`pipeline.core.cached` hashes stage, model, parameters, and a cache version. On hit it verifies the output SHA-256 before reuse. Remote writes go to a temporary file, then replace the target.
+`pipeline.core.cached` hashes stage, model, parameters, and a cache version. On hit it verifies the output SHA-256 before reuse. Asset and sidecar writes use temporary files then `replace`. Warm reuse may log `cache_hit`.
 
 Gemini TTS:
 
@@ -156,7 +156,7 @@ Gemini TTS:
 - Cache hits do not wait
 - HTTP 429 retries up to 5 times, honoring provider delay when present (capped at 120s), else 65s
 - Auth and invalid-model errors are not retried
-- Attempts are logged to `runs.jsonl` without API keys
+- Attempts are logged to `runs.jsonl` without API keys or Cloudflare account IDs
 
 Assembly always rebuilds from current shot/audio/score inputs. Missing motion imports fall back to Ken Burns; missing `imports/score.wav` uses the procedural score.
 
@@ -167,26 +167,29 @@ source .venv/bin/activate
 make test
 ```
 
-Latest local run: **32 passed** (4 third-party dependency warnings unrelated to this project).
+Latest local run: **44 passed** (4 third-party dependency warnings unrelated to this project). Fixture command check: `film --demo` completed in **10.32s** without touching production finals.
 
 ## Measured performance and limitations
 
-Observed from `runs.jsonl` on 2026-11-26 (not billed amounts):
+Observed from root `runs.jsonl` (120 rows) and production caches on 2026-11-26:
 
 | Stage | Models | Notes |
 | --- | --- | --- |
-| Narration | `gemini-3.8-flash-tts` (final), earlier `gemini-2.5-flash-preview-tts` | Successful latency roughly 4.3–12.9s; free-tier 429s and a daily generate_content cap were observed |
-| Keyframes | FLUX.2 klein-4b | Successful latency roughly 5.5–27.4s |
-| Shots (finals) | `wan-import` for S01–S09 | Earlier runs used `ffmpeg-ken-burns` before imports existed |
-| Music | `procedural-original-score` | No ACE-Step import present |
+| Narration | `gemini-3.8-flash-tts` (final), earlier preview TTS | 28 `ok` (avg 5.6s), 20 `rate_limited`, 7 `error`; retained audio ≈ **54.91s** |
+| Keyframes | FLUX.2 klein-4b | 22 `ok` (avg 9.8s) |
+| Shots (finals) | `wan-import` for S01–S09 | Earlier runs used `ffmpeg-ken-burns` |
+| Music | `procedural-original-score` | No score import present |
+
+Paid-tier list-price **equivalents** (not invoices): roughly **$0.013** for one Flash TTS pass over 54.91s audio, and roughly **$0.038–$0.041** for 22 klein keyframe successes. Actual film generation used free-tier quotas. Details: `COSTS.md`.
 
 Known limitations:
 
-- Live Wan 2.2 / ACE-Step orchestration is not automated; drop files into `imports/` if you want those paths
-- Inspiration images under `references/` are optional local inputs and are not shipped in this public tree (keyframes already generated)
-- Shot S08 narration cache uses Despina with an extra one-take duration constraint after an over-long first take; rerunning `make narration` with only the default style prompt would regenerate S08
-- Audience testing and commercial licence review against provider terms remain author responsibilities before wide distribution
-- `cost_usd` and `gpu_minutes` in logs are intentionally `null` when unknown
+- Wan 2.2 / ACE-Step are not automated; `imports/wan` and `imports/score.wav` are opaque drop-ins
+- `references/` inspiration binaries are excluded from git; regenerating keyframes needs local rights-cleared stills
+- S08 narration cache includes a one-take style constraint; default style alone would regenerate S08
+- `HERITAGE_AUDIO_MIX` / `HERITAGE_SHOT_DURATION` override assembly defaults for experiments
+- Audience tests and licence sign-off still require personal author input
+- `cost_usd` / `gpu_minutes` in logs stay `null` when unknown
 
 ## Configuration
 
@@ -196,6 +199,8 @@ See `.env.example`. Important defaults:
 - `GEMINI_VOICE=Despina`
 - `GEMINI_REQUEST_INTERVAL_SECONDS=22`
 - `FLUX_MODEL=@cf/black-forest-labs/flux-2-klein-4b`
+- `HERITAGE_AUDIO_MIX=duck` (set `fixed` for a static music bed)
+- `HERITAGE_SHOT_DURATION=adaptive` (set `fixed` to ignore longer narration measurements)
 
 ## License and disclosure
 

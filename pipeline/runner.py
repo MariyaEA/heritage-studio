@@ -2,9 +2,16 @@ import argparse
 from .core import *
 from . import narration,keyframes,music,assemble
 
+def shot_durations(board,voices,adaptive=True):
+    """Map each shot to a timeline length. Adaptive uses measured narration when longer than the storyboard floor."""
+    if adaptive:
+        return [max(shot['duration'],round(duration(voice)+0.5,2)) for shot,voice in zip(board['shots'],voices)]
+    return [float(shot['duration']) for shot in board['shots']]
+
 def _voices_and_score(board,demo):
     voices=[narration.generate(shot,demo) for shot in board['shots']]
-    durations=[max(shot['duration'],round(duration(voice)+0.5,2)) for shot,voice in zip(board['shots'],voices)]
+    adaptive=(os.environ.get('HERITAGE_SHOT_DURATION') or 'adaptive').strip().lower()!='fixed'
+    durations=shot_durations(board,voices,adaptive=adaptive)
     total=sum(durations)+board['end_card']['duration']
     if total>90: raise ValueError(f'Narration needs {total}s; revise pacing or storyboard before rendering.')
     score=music.generate(board,total,demo)

@@ -8,9 +8,10 @@ GEMINI_DEFAULT_REQUEST_INTERVAL_SECONDS=22.0
 GEMINI_RETRY_FALLBACK_SECONDS=65.0
 GEMINI_RETRY_MAX_SECONDS=120.0
 GEMINI_MAX_ATTEMPTS=5
-_SECRET_ENV_VARS=('GEMINI_API_KEY','GOOGLE_API_KEY','CF_API_TOKEN')
-_SECRET_FIELD_NAMES={'api_key','apikey','gemini_api_key','google_api_key','cf_api_token','authorization','token','password','secret','x_goog_api_key','x_api_key'}
+_SECRET_ENV_VARS=('GEMINI_API_KEY','GOOGLE_API_KEY','CF_API_TOKEN','CF_ACCOUNT_ID')
+_SECRET_FIELD_NAMES={'api_key','apikey','gemini_api_key','google_api_key','cf_api_token','cf_account_id','authorization','token','password','secret','x_goog_api_key','x_api_key'}
 _last_gemini_request_at=None
+CACHE_DIGEST_VERSION=1
 def digest(x): return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def filehash(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def _secret_values():
@@ -36,18 +37,28 @@ def _scrub(value):
 def log(**row):
     safe=_scrub(row)
     with open('runs.jsonl','a') as f: f.write(json.dumps({'timestamp':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),**safe},ensure_ascii=False)+'\n')
+def _write_cache_meta(meta,payload):
+    meta=Path(meta)
+    tmp=meta.with_name(meta.name+'.tmp')
+    tmp.write_text(json.dumps(payload))
+    tmp.replace(meta)
 def cached(stage,params,path,fn,model='ffmpeg',attempts=1,log_run=True):
-    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True); meta=path.with_suffix(path.suffix+'.json'); key=digest({'stage':stage,'model':model,'params':params,'version':1})
-    if path.exists() and meta.exists() and json.loads(meta.read_text()).get('key')==key and json.loads(meta.read_text()).get('sha256')==filehash(path): return path
+    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True); meta=path.with_suffix(path.suffix+'.json'); key=digest({'stage':stage,'model':model,'params':params,'version':CACHE_DIGEST_VERSION})
+    if path.exists() and meta.exists():
+        try: record=json.loads(meta.read_text())
+        except json.JSONDecodeError: record={}
+        if record.get('key')==key and record.get('sha256')==filehash(path):
+            if log_run: log(stage=stage,model=model,parameters=params,seed=params.get('seed') if isinstance(params,dict) else None,latency_s=0.0,cost_usd=None,gpu_minutes=None,status='cache_hit',attempt=0)
+            return path
     for i in range(attempts):
         start=time.monotonic(); tmp=path.with_name(path.stem+'.tmp'+path.suffix)
         try:
-            fn(tmp); assert tmp.stat().st_size>0; tmp.replace(path); meta.write_text(json.dumps({'key':key,'sha256':filehash(path)}))
-            if log_run: log(stage=stage,model=model,parameters=params,seed=params.get('seed'),latency_s=round(time.monotonic()-start,3),cost_usd=None,gpu_minutes=None,status='ok',attempt=i+1)
+            fn(tmp); assert tmp.stat().st_size>0; tmp.replace(path); _write_cache_meta(meta,{'key':key,'sha256':filehash(path)})
+            if log_run: log(stage=stage,model=model,parameters=params,seed=params.get('seed') if isinstance(params,dict) else None,latency_s=round(time.monotonic()-start,3),cost_usd=None,gpu_minutes=None,status='ok',attempt=i+1)
             return path
         except Exception as e:
             tmp.unlink(missing_ok=True)
-            if log_run: log(stage=stage,model=model,parameters=params,seed=params.get('seed'),latency_s=round(time.monotonic()-start,3),cost_usd=None,gpu_minutes=None,status='error',error=type(e).__name__,attempt=i+1)
+            if log_run: log(stage=stage,model=model,parameters=params,seed=params.get('seed') if isinstance(params,dict) else None,latency_s=round(time.monotonic()-start,3),cost_usd=None,gpu_minutes=None,status='error',error=type(e).__name__,attempt=i+1)
             if i+1==attempts: raise
             time.sleep(2**i)
 def ff(*args): subprocess.run([ffmpeg_bin(),'-hide_banner','-loglevel','error','-y','-threads','1',*map(str,args)],check=True)
