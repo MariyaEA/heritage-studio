@@ -58,3 +58,15 @@ heritage-private/
 *.tar
 *.tar.gz
 Thumbs.db
+
+# Local selective-regeneration / walkthrough workspaces (do not publish)
+selective_demo/
+**/baseline_keyframes.json
+**/run_selective_keyframe.py
+walkthrough/
+*walkthrough*
+*.mov
+# Local screen recordings often dropped at repo root; keep production finals tracked
+/screen*.mp4
+/recording*.mp4
+/demo_recording*
