@@ -1,0 +1,4 @@
+Fixture verification (demo path, not live providers): 3 pytest groups related to exports;
+both fixture aspect ratios measured 75.000 seconds (320x180 and 180x320).
+Second demo run log total 38 stage entries in evidence/demo_runs.jsonl.
+Live provider calls are recorded separately in ../runs.jsonl.

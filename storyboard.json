@@ -1,0 +1,136 @@
+{
+  "title": "የቡናው ሽታ",
+  "title_en": "The Scent of Coffee",
+  "language": "am",
+  "style_block": "Warm cinematic photorealism, golden morning sunlight streaming through a window, soft natural film grain, shallow depth of field, rich earthy tones of terracotta, dark wood, and fresh green grass. Subject: an Ethiopian mother in her late 50s wearing a traditional white handwoven cotton netela with a subtle gold-and-green border, warm gentle expression.",
+  "shots": [
+    {
+      "id": "S01",
+      "duration": 8,
+      "shot_type": "Wide / Establishing",
+      "method": "ken_burns",
+      "motion_prompt": "Slow push-in",
+      "narration": "በኛ ቤት ቀኑ የሚጀምረው በሰዓት ሳይሆን፣ በቡና ሽታ ነው።",
+      "subtitle_en": "In our home, the day doesn't start\nwith a clock—but the scent of coffee.",
+      "image_prompt": "Wide / Establishing. Sunlit room, fresh ketema grass, calm morning mood. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Sunlit room, fresh ketema grass, calm morning mood.",
+      "reference": "mother_room",
+      "seed": 101
+    },
+    {
+      "id": "S02",
+      "duration": 8,
+      "shot_type": "Close-up",
+      "method": "wan",
+      "motion_prompt": "Gentle water ripples",
+      "narration": "እናቴ አረንጓዴውን የቡና ፍሬ ስታጥብ፣ የትናንቱን ድካም አብራ የምታጥብ ይመስለኛል።",
+      "subtitle_en": "Washing the green beans feels like\nwashing away yesterday's exhaustion.",
+      "image_prompt": "Close-up. Hands washing green coffee beans in water; sensory detail. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Hands washing green coffee beans in water; sensory detail.",
+      "reference": "mother_room",
+      "seed": 102
+    },
+    {
+      "id": "S03",
+      "duration": 8,
+      "shot_type": "Medium",
+      "method": "wan",
+      "motion_prompt": "Slow embers and rising smoke",
+      "narration": "በእሳቱ ላይ ሲቆላ፣ ቤቱ በሙቀት እና በተስፋ ይሞላል።",
+      "subtitle_en": "As they roast over the embers,\nthe house fills with warmth and hope.",
+      "image_prompt": "Medium. Mother roasting coffee over charcoal; introduces main character. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Mother roasting coffee over charcoal; introduces main character.",
+      "reference": "mother_room",
+      "seed": 103
+    },
+    {
+      "id": "S04",
+      "duration": 8,
+      "shot_type": "Medium Close-up",
+      "method": "ken_burns",
+      "motion_prompt": "Gentle push-in on smile and smoke",
+      "narration": "ጭሱን ወደ እኛ ስትመልስ፣ ‘ኑ፣ ቁጭ በሉ’ የሚል ድምጽ አልባ ጥሪ ነው።",
+      "subtitle_en": "Wafting the smoke toward us is a\nsilent invitation: \"Come, sit down.\"",
+      "image_prompt": "Medium Close-up. Mother wafting roasting smoke toward viewer; emotional invitation. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Mother wafting roasting smoke toward viewer; emotional invitation.",
+      "reference": "mother_room",
+      "seed": 104
+    },
+    {
+      "id": "S05",
+      "duration": 8,
+      "shot_type": "Insert / Close-up",
+      "method": "wan",
+      "motion_prompt": "Frankincense curling up",
+      "narration": "በዛሬው ፈጣን ዓለም ሁሉም ይሮጣል፤ ጀበናው ግን ትዕግሥትን ያስተምረናል።",
+      "subtitle_en": "Everyone rushes in today's world;\nyet the jebena teaches us patience.",
+      "image_prompt": "Insert / Close-up. Frankincense and jebena; contrast speed with patience. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Frankincense and jebena; contrast speed with patience.",
+      "reference": "mother_room",
+      "seed": 105
+    },
+    {
+      "id": "S06",
+      "duration": 8,
+      "shot_type": "Close-up (Hero)",
+      "method": "wan",
+      "motion_prompt": "High-arc coffee pour",
+      "narration": "አቦል ለወዳጅነት፣ ቶና ለጨዋታ፣ በረካ ደግሞ ለምርቃት።",
+      "subtitle_en": "Abol for friendship, Tona for talk,\nand Bereka for blessing.",
+      "image_prompt": "Close-up (Hero). Coffee pouring from jebena into sini; visual climax. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Coffee pouring from jebena into sini; visual climax.",
+      "reference": "mother_room",
+      "seed": 106
+    },
+    {
+      "id": "S07",
+      "duration": 8,
+      "shot_type": "Close-up",
+      "method": "ken_burns",
+      "motion_prompt": "Slow pan across rekebot",
+      "narration": "በአንድ ሲኒ ቡና ውስጥ፣ ያልተነገረ ፍቅር እና ይቅርታ ይተላለፋል።",
+      "subtitle_en": "In a single cup of coffee, unspoken\nlove and forgiveness are shared.",
+      "image_prompt": "Close-up. Cups on rekebot; shift from ritual to connection. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Cups on rekebot; shift from ritual to connection.",
+      "reference": "mother_room",
+      "seed": 107
+    },
+    {
+      "id": "S08",
+      "duration": 8,
+      "shot_type": "Medium Close-up",
+      "method": "ken_burns",
+      "motion_prompt": "Gentle push-in on warm smile",
+      "narration": "ቡና ለእኛ መጠጥ ብቻ አይደለም፤ ቤተሰብን የሚያስተሳስር ድልድይ ነው።",
+      "subtitle_en": "Coffee is not just a drink to us;\nit is the bridge holding family close.",
+      "image_prompt": "Medium Close-up. Mother holding sini; emotional thesis. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Mother holding sini; emotional thesis.",
+      "reference": "mother_room",
+      "seed": 108
+    },
+    {
+      "id": "S09",
+      "duration": 8,
+      "shot_type": "Wide",
+      "method": "ken_burns",
+      "motion_prompt": "Slow pull-back to fade",
+      "narration": "የትም ብንሄድ፣ ያ የቡና ሽታ ሁሌም ወደ ቤት ይመልሰናል።",
+      "subtitle_en": "Wherever we go, that scent of coffee\nalways brings us home.",
+      "image_prompt": "Wide. Same sunlit room; lingering feeling of home. Keep subject centrally framed for both aspect ratios.",
+      "reason": "Same sunlit room; lingering feeling of home.",
+      "reference": "mother_room",
+      "seed": 109
+    }
+  ],
+  "music": {
+    "caption": "Warm acoustic Ethiopian-inspired instrumental film score, soft krar-like plucked strings, gentle warm cello pad, calm nostalgic morning atmosphere, slow unhurried rhythm, no drums, no vocals, space for voiceover.",
+    "bpm": 80,
+    "key": "D minor / pentatonic feel",
+    "duration": 75,
+    "instrumental": true
+  },
+  "end_card": {
+    "duration": 3,
+    "text": "Made with AI"
+  }
+}

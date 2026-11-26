@@ -1,0 +1,60 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# Local demo workspace
+demo/
+
+# Temp writes from the pipeline
+*.tmp.*
+*.tmp.png
+*.tmp.wav
+*.tmp.mp4
+
+# Regenerable assemble intermediates (not the deliverables)
+outputs/video_*.mp4
+outputs/video_*.txt
+outputs/voice_*.wav
+outputs/voice_*.txt
+outputs/*.srt
+outputs/audio/*_pad.wav
+outputs/audio/end.wav
+outputs/shots/
+outputs/motion/
+
+# Optional local inspiration stills (may contain private photos)
+# Keep references/README.md; ignore binary stills unless deliberately published
+references/*
+!references/README.md
+!references/.gitkeep
+
+# Development-only / AI / editor artifacts
+.cursor/
+.idea/
+.vscode/
+*.code-workspace
+agent-transcripts/
+*.canvas.tsx
+**/ChatGPT*
+**/chatgpt*
+**/*conversation*.md
+**/*agent-prompt*
+**/ASSIGNMENT*
+**/RUBRIC*
+REPORT_TEMPLATE.md
+SUBMISSION_READINESS.md
+heritage-private/
+
+# OS / packaging noise
+*.zip
+*.tar
+*.tar.gz
+Thumbs.db

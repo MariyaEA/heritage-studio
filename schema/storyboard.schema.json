@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "title",
+    "title_en",
+    "language",
+    "style_block",
+    "shots",
+    "music",
+    "end_card"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "style_block": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "duration",
+          "shot_type",
+          "method",
+          "motion_prompt",
+          "narration",
+          "subtitle_en",
+          "image_prompt",
+          "reason",
+          "reference",
+          "seed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[0-9]{2}$"
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "shot_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "enum": [
+              "wan",
+              "ken_burns"
+            ]
+          },
+          "motion_prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subtitle_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "music": {
+      "type": "object",
+      "required": [
+        "caption",
+        "bpm",
+        "key",
+        "duration",
+        "instrumental"
+      ],
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "bpm": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "instrumental": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "end_card": {
+      "type": "object",
+      "required": [
+        "duration",
+        "text"
+      ],
+      "properties": {
+        "duration": {
+          "type": "number",
+          "minimum": 2
+        },
+        "text": {
+          "const": "Made with AI"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
